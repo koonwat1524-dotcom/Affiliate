@@ -1,0 +1,19 @@
+# ถ้ายังไม่มี PostgreSQL ในเครื่อง: docker compose up -d
+# จะได้ Postgres 16 ที่โหลด schema + ข้อมูลตัวอย่างให้อัตโนมัติ (ตอนสร้าง volume ครั้งแรกเท่านั้น)
+# เริ่มใหม่ทั้งหมด: docker compose down -v && docker compose up -d
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: affiliate
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+
+volumes:
+  pgdata:
